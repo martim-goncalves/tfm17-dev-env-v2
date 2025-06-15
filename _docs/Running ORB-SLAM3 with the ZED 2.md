@@ -37,16 +37,16 @@ Camera.b: 0.12
 /camera         -> /zed/zed_node/rgb/image_rect_color
 
 # RGB-D
-/camera/rgb 	-> /zed/zed_node/rgb/image_rect_color
-/camera/depth 	-> /zed/zed_node/depth/depth_registered
+/camera/rgb     -> /zed/zed_node/rgb/image_rect_color
+/camera/depth   -> /zed/zed_node/depth/depth_registered
 
 # Stereo
-/camera/left 	-> /zed/zed_node/left/image_rect_color
-/camera/right 	-> /zed/zed_node/right/image_rect_color
+/camera/left    -> /zed/zed_node/left/image_rect_color
+/camera/right   -> /zed/zed_node/right/image_rect_color
 
 # Stereo Inertial
 /imu            -> /zed/zed_node/imu/data
-/camera/left 	-> /zed/zed_node/left/image_rect_color
+/camera/left    -> /zed/zed_node/left/image_rect_color
 /camera/right 	-> /zed/zed_node/right/image_rect_color
 ```
 
