@@ -11,6 +11,12 @@ This README describes what add-ons had to be installed to make RTAB-Map and ORB-
 8. Prepare the [ROS 2 wrapper](https://github.com/zang09/ORB_SLAM3_ROS2);
 9. Build the wrapper.
 
+```bash
+cd ~/ros2_ws/src
+git clone https://github.com/martim-goncalves/hybrid_mapper_pkg.git
+git clone https://github.com/martim-goncalves/point_cloud_accumulator_pkg.git
+```
+
 
 ## Before anything else
 ```bash
@@ -42,7 +48,7 @@ cd Pangolin
 # Install dependencies (as described above, or your preferred method)
 ./scripts/install_prerequisites.sh recommended
 
-# Run me some tests! (Requires Catch2 which must be manually installed on Ubuntu.)
+# Build Pangolin - Building with tests resulted on a failed install
 cmake -B build # -G Ninja -D BUILD_TESTS=ON
 cmake --build build
 cd build
@@ -102,7 +108,6 @@ colcon build --symlink-install --packages-select orbslam3
 
 
 ## RTAB-Map
-
 ```bash
 sudo add-apt-repository universe
 sudo add-apt-repository multiverse
@@ -110,3 +115,44 @@ sudo apt update
 sudo apt install libunwind-dev
 sudo apt install ros-${ROS_DISTRO}-rtabmap-ros
 ```
+
+
+## OctoMap-RT
+1. Install the [OctoMap library](https://github.com/OctoMap/octomap) is installed.
+2. Download [OptiX SDK 8.0.0](https://developer.nvidia.com/designworks/optix/downloads/legacy) from the official NVIDIA legacy versions.
+
+```bash
+cd /opt
+sudo git clone https://github.com/GillesDebunne/libQGLViewer.git
+cd libQGLViewer
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DQT_VERSION=5
+make -j$(nproc)
+sudo make install
+```
+
+```bash
+cd /opt
+git clone https://github.com/OctoMap/octomap
+cd ./octomap
+mkdir build
+cd build
+cmake ..
+make
+```
+
+```bash
+sudo apt-get install libxinerama-dev libxcursor-dev
+cd /opt/NVIDIA-OptiX-SDK-8.0.0-linux64-x86_64/SDK
+mkdir build
+cd build
+cmake ..
+make -j$(nproc)
+```
+
+```bash
+cd /opt
+git clone https://github.com/heajungmin/OctoMap-RT.git
+```
+
+Follow installation steps listed in the repository and adjust as necessary to library version changes.
