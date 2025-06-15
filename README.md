@@ -12,9 +12,7 @@ This README describes what add-ons had to be installed to make RTAB-Map and ORB-
 9. Build the wrapper.
 
 
-## Commands
-
-### Before anything else
+## Before anything else
 ```bash
 sudo rm /usr/share/keyrings/ros-archive-keyring.gpg
 ```
@@ -27,7 +25,8 @@ curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr
 apt update && apt upgrade -y && apt install -y build-essential git cmake libeigen3-dev libgl1-mesa-dev libegl-dev libwayland-dev libxkbcommon-dev wayland-protocols libc++-dev libepoxy-dev ninja-build libcanberra-gtk-module libcanberra-gtk3-module
 ```
 
-### ORB-SLAM3
+
+## ORB-SLAM3
 ```bash
 cd /opt
 git clone https://github.com/zang09/ORB-SLAM3-STEREO-FIXED.git ORB_SLAM3
@@ -99,4 +98,15 @@ cd /opt/ORB_SLAM3/Thirdparty/Sophus/build
 sudo make install
 cd cd ~/ros2_ws
 colcon build --symlink-install --packages-select orbslam3
+```
+
+
+## RTAB-Map
+
+```bash
+sudo add-apt-repository universe
+sudo add-apt-repository multiverse
+sudo apt update
+sudo apt install libunwind-dev
+sudo apt install ros-${ROS_DISTRO}-rtabmap-ros
 ```
