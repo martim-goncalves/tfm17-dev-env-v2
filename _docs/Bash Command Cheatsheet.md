@@ -2,10 +2,28 @@
 
 ## Running Nodes
 
+
 ### Stereolabs' ZED Camera Wrapper (ZED 2)
 ```bash
 ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zed2
 ```
+
+
+### Recording and Playing a rosbag2
+```bash
+ros2 bag record -o zed_bag /zed/* /tf /tf_static
+```
+
+```bash
+ros2 bag info zed_bag
+```
+
+```bash
+ros2 bag play zed_bag --clock
+```
+
+> NOTE: Add the `use_sim_time:=true` parameter to nodes listening to the replay!
+
 
 ### ⛅ Point Cloud Accumulator Node
 Building the package:
@@ -16,8 +34,9 @@ colcon build --packages-select point_cloud_accumulator_pkg && \
 
 Running the node with custom parameters (e.g. min/max point threshold for interpolation):
 ```bash
-ros2 launch point_cloud_accumulator_pkg point_cloud_accumulator.launch.py min_points_thr:=1000 max_points_thr:=100000 enable_logging:=true
+ros2 launch point_cloud_accumulator_pkg point_cloud_accumulator.launch.py min_points_thr:=1000 max_points_thr:=100000 enable_logging:=true save_interval_seconds:=90
 ```
+
 
 ### Colored Octomap Node
 ```bash
@@ -26,8 +45,9 @@ colcon build --packages-select hybrid_mapper_pkg && \
 ```
 
 ```bash
-ros2 launch hybrid_mapper_pkg hybrid_mapper.launch.py fused_cloud_topic:=/accumulator/cloud_frame resolution_m:=0.05 enable_logging:=true
+ros2 launch hybrid_mapper_pkg hybrid_mapper.launch.py fused_cloud_topic:=/accumulator/cloud_frame resolution_m:=0.05 enable_logging:=true save_interval_seconds:=90
 ```
+
 
 ### RTAB-Map
 ```bash
