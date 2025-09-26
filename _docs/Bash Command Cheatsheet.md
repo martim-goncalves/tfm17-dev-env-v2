@@ -8,10 +8,26 @@
 ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zed2
 ```
 
-
 ### Recording and Playing a rosbag2
 ```bash
-ros2 bag record -o zed_bag /zed/* /tf /tf_static
+ros2 topic list | grep /zed
+```
+
+Removed topics:
+- /zed/zed_node/stereo/image_rect_color
+- /zed/zed_node/depth/depth_registered
+
+```bash
+ros2 bag record -o zed_bag \
+  /zed/zed_node/point_cloud/cloud_registered \
+  /zed/zed_node/imu/data \
+  /zed/zed_node/path_map \
+  /zed/zed_node/rgb/image_rect_color \
+  /zed/zed_node/right/image_rect_color \
+  /tf \
+  /tf_static \
+  --storage sqlite3 \
+  --max-bag-size 10240
 ```
 
 ```bash
@@ -23,6 +39,10 @@ ros2 bag play zed_bag --clock
 ```
 
 > NOTE: Add the `use_sim_time:=true` parameter to nodes listening to the replay!
+
+```bash
+rviz2 --ros-args -p use_sim_time:=true
+```
 
 
 ### ⛅ Point Cloud Accumulator Node
@@ -61,6 +81,12 @@ ros2 launch rtabmap_launch rtabmap.launch.py rtabmap_args:="--delete_db_on_start
   right_image_topic:=/zed/zed_node/right/image_rect_color \
   left_camera_info_topic:=/zed/zed_node/left/camera_info \
   right_camera_info_topic:=/zed/zed_node/right/camera_info \
+  depth_topic:=/zed/zed_node/depth/depth_registered \
   odom_topic:=zed/zed_node/odom \
-  rtabmap_viz:=true
+  rtabmap_viz:=true \
+  use_sim_time:=true
+```
+
+```bash
+rviz2 --ros-args --remap use_sim_time:=true
 ```
