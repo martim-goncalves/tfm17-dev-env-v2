@@ -1,5 +1,7 @@
 #!/bin/bash
 
+COMPOSE_BIN="/mnt/ssd1/TFM17/tfm17-dev-env-v2/.venv/bin/docker-compose"
+
 shopt -s expand_aliases
 set -e
 
@@ -7,10 +9,10 @@ cd "$(dirname "$0")" || exit
 cd ../docker
 
 # Alias the compose command for compatibility between Docker installations
-alias docker-compose="docker compose"
+alias docker-compose="docker-compose"
 
 # Allow the container to connect to the host's X server for display passthrough
-sudo xhost +si:localuser:root
+# sudo xhost +si:localuser:root
 
 # Default action
 CREATE_CONTAINERS=false
@@ -27,12 +29,12 @@ done
 # Choose between creating containers or just starting them
 if [ "$CREATE_CONTAINERS" = true ]; then
   echo "Creating and starting containers..."
-  docker-compose up -d --build
+  sudo $COMPOSE_BIN up -d --build
 else
   echo "Starting existing containers..."
-  if ! docker-compose start; then
+  if ! sudo $COMPOSE_BIN start; then
     echo "Failed to start containers. Attempting to create and start with 'docker-compose up'..."
-    docker-compose up -d
+    sudo $COMPOSE_BIN up -d
   fi
 fi
 

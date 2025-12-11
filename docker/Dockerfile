@@ -14,12 +14,12 @@ ENV ROS_DISTRO=${ROS_DISTRO}
 
 # Install X11 display server utilities, RViz2 and ROS 2 OctoMap packages.
 RUN apt-get update && apt-get install -y \
-    x11-xserver-utils \ 
-    ros-${ROS_DISTRO}-rviz2 \
-    ros-${ROS_DISTRO}-depthimage-to-laserscan \
+    # x11-xserver-utils \ 
+    # ros-${ROS_DISTRO}-rviz2 \
+    # ros-${ROS_DISTRO}-depthimage-to-laserscan \
     ros-${ROS_DISTRO}-octomap \
     ros-${ROS_DISTRO}-octomap-ros \
     ros-${ROS_DISTRO}-octomap-mapping \
     ros-${ROS_DISTRO}-octomap-server \
-    ros-$[ROS_DISTRO]-rtabmap-ros \
+    # ros-$[ROS_DISTRO]-rtabmap-ros \
     && rm -rf /var/lib/apt/lists/*
